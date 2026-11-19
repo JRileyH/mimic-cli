@@ -1,0 +1,178 @@
+{
+  "type": "character",
+  "name": "Example Artificer",
+  "species": "Dwarf",
+  "subspecies": "Mountain Dwarf",
+  "class": "Artificer",
+  "subclass": "Alchemist",
+  "background": "Guild Artisan",
+  "level": 3,
+  "ac": "14+{min(dex_mod,2)}",
+  "armor": [
+    { "name": "Scale Mail", "base": "Scale Mail", "category": "Medium", "ac": 14, "bonus": 0, "strength": 0, "stealth_disadvantage": true, "equipped": true }
+  ],
+  "unarmored_ac": "10+{dex_mod}",
+  "max_hp": "{fixed_hp}",
+  "speed": { "walk": 25, "fly": null, "swim": null, "climb": null, "burrow": null },
+  "initiative": "{dex_mod}",
+  "passive_perception": "10+{wis_mod}",
+  "abilities": {
+    "str": { "score": 12, "save": "{str_mod}", "save_proficient": false },
+    "dex": { "score": 13, "save": "{dex_mod}", "save_proficient": false },
+    "con": { "score": 17, "save": "{con_mod}+{prof}", "save_proficient": true },
+    "int": { "score": 17, "save": "{int_mod}+{prof}", "save_proficient": true },
+    "wis": { "score": 14, "save": "{wis_mod}", "save_proficient": false },
+    "cha": { "score": 16, "save": "{cha_mod}", "save_proficient": false }
+  },
+  "defenses": { "save_advantages": ["poison"], "save_disadvantages": [], "resistances": ["poison"], "immunities": [], "vulnerabilities": [] },
+  "skills": {
+    "acrobatics": "{dex_mod}",
+    "animal_handling": "{wis_mod}",
+    "arcana": "{int_mod}+{prof}",
+    "athletics": "{str_mod}",
+    "deception": "{cha_mod}",
+    "history": "{int_mod}",
+    "insight": "{wis_mod}+{prof}",
+    "intimidation": "{cha_mod}",
+    "investigation": "{int_mod}",
+    "medicine": "{wis_mod}",
+    "nature": "{int_mod}+{prof}",
+    "perception": "{wis_mod}",
+    "performance": "{cha_mod}",
+    "persuasion": "{cha_mod}+{prof}",
+    "religion": "{int_mod}",
+    "sleight_of_hand": "{dex_mod}",
+    "stealth": "{dex_mod}",
+    "survival": "{wis_mod}"
+  },
+  "proficient_skills": ["insight", "persuasion", "arcana", "nature"],
+  "expertise_skills": [],
+  "disadvantage_skills": ["stealth"],
+  "senses": "Darkvision 60 ft",
+  "size": "Medium",
+  "hit_dice": "",
+  "armor_training": ["Light", "Medium", "Shields"],
+  "weapon_proficiencies": ["Battleaxe", "Handaxe", "Light Hammer", "Warhammer", "Simple"],
+  "languages": ["Common", "Dwarvish", "Infernal"],
+  "traits": [
+    { "name": "Stonecunning", "text": "Stonework History +{int_mod+2*prof}.", "uses": null, "recharge": "" }
+  ],
+  "notes": "",
+  "attacks_per_action": 1,
+  "weapons": [
+    {
+      "name": "Dagger",
+      "base": "Dagger",
+      "category": "Simple",
+      "damage": "1d4",
+      "damage_type": "piercing",
+      "properties": ["Finesse", "Light", "Thrown"],
+      "range": "5,20/60",
+      "mastery": "Nick",
+      "ability": "",
+      "bonus": 0,
+      "extra_damage": "",
+      "note": "",
+      "equipped": true
+    },
+    {
+      "name": "Dagger",
+      "base": "Dagger",
+      "category": "Simple",
+      "damage": "1d4",
+      "damage_type": "piercing",
+      "properties": ["Finesse", "Light", "Thrown"],
+      "range": "5,20/60",
+      "mastery": "Nick",
+      "ability": "",
+      "bonus": 0,
+      "extra_damage": "",
+      "note": "",
+      "equipped": true
+    },
+    {
+      "name": "Light Crossbow",
+      "base": "Light Crossbow",
+      "category": "Simple",
+      "damage": "1d8",
+      "damage_type": "piercing",
+      "properties": ["Ammunition", "Loading", "Two-Handed"],
+      "range": "80/320",
+      "mastery": "Slow",
+      "ability": "",
+      "bonus": 0,
+      "extra_damage": "",
+      "note": "",
+      "equipped": true
+    }
+  ],
+  "weapon_mastery": null,
+  "attacks": [
+    { "name": "Grapple/Shove", "to_hit": "Contested STR", "damage": "", "range": "5", "mastery": "", "note": "", "bonus_action": false },
+    { "name": "Unarmed Strike", "to_hit": "{prof}+{str_mod}", "damage": "[bludgeoning]{1+str_mod}", "range": "5", "mastery": "", "note": "", "bonus_action": false },
+    {
+      "name": "Dagger",
+      "to_hit": "{prof}+{max(str_mod,dex_mod)}",
+      "damage": "[piercing]1d4+{max(str_mod,dex_mod)}",
+      "range": "5,20/60",
+      "mastery": "",
+      "note": "",
+      "bonus_action": false
+    },
+    {
+      "name": "Light Crossbow",
+      "to_hit": "{prof}+{dex_mod}",
+      "damage": "[piercing]1d8+{dex_mod}",
+      "range": "80/320",
+      "mastery": "",
+      "note": "",
+      "bonus_action": false
+    },
+    {
+      "name": "Off-Hand Dagger",
+      "to_hit": "{prof}+{max(str_mod,dex_mod)}",
+      "damage": "[piercing]1d4",
+      "range": "5,20/60",
+      "mastery": "",
+      "note": "",
+      "bonus_action": true
+    }
+  ],
+  "combat_traits": [],
+  "spellcasting": {
+    "ability": "INT",
+    "save_dc": "8+{prof}+{int_mod}",
+    "attack_bonus": "{prof}+{int_mod}",
+    "slots": { "1": "{slots_1}" },
+    "pact_slots": null,
+    "cantrips": "{cantrips}",
+    "prepared_spells": "{max(1,int_mod+level//2)}",
+    "always_prepared": ["Healing Word", "Ray of Sickness"],
+    "spells": ["Acid Splash", "Guidance", "Tasha's Caustic Brew"]
+  },
+  "wild_shape": null,
+  "familiar": null,
+  "infusions": {
+    "known": [
+      { "name": "Enhanced Defense", "item": "", "companion_name": "" },
+      { "name": "Homunculus Servant", "item": "", "companion_name": "" },
+      { "name": "Repeating Shot", "item": "", "companion_name": "" },
+      { "name": "Replicate Magic Item", "item": "Bag of Holding", "companion_name": "" }
+    ],
+    "active": "{infused_items}"
+  },
+  "items": [
+    { "name": "Experimental Elixir", "count": "{elixirs}", "attuned": false }
+  ],
+  "actions": [
+    { "name": "Magical Tinkering", "text": "Touch a Tiny object: infuse it with a simple magical property.", "uses": "{max(1,int_mod)}", "recharge": "" }
+  ],
+  "bonus_actions": [
+    { "name": "Off-Hand Attack", "text": "If two light weapons are equipped.", "uses": null, "recharge": "" }
+  ],
+  "reactions": [],
+  "resources": [
+    { "name": "Infuse Item", "max": "{infused_items}", "recharge": "LR" },
+    { "name": "Experimental Elixir", "max": "{elixirs}", "recharge": "LR" }
+  ]
+}

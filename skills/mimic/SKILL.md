@@ -14,7 +14,14 @@ mimic guide
 It prints how to use the installed version, task by task: which commands to run, in what order,
 and what each answer means. Follow it over anything here.
 
-If `mimic` isn't installed, say so and stop: it comes from the mimic-cli releases on GitHub.
+If `mimic` isn't installed, ask the person whether to install it. On macOS or Linux it's one line,
+which puts it in `~/.local/bin`:
+
+```sh
+curl -fsSL https://github.com/JRileyH/mimic-cli/releases/latest/download/install.sh | sh
+```
+
+On Windows, it's `mimic-<target>.exe` from https://github.com/JRileyH/mimic-cli/releases/latest.
 
 What goes inside a record (every field of each type, and the rules for names and formulas) is
 in the server's docs, which are Markdown:

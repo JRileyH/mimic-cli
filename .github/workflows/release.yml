@@ -1,4 +1,5 @@
-# A tag like v0.2.0 builds one `mimic` binary per platform and attaches them to a GitHub release.
+# A tag like v0.2.0 builds one `mimic` binary per platform and attaches them, with install.sh, to a
+# GitHub release. Asset names carry no version, so .../releases/latest/download/<name> always works.
 name: release
 
 on:
@@ -37,7 +38,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          name="mimic-${GITHUB_REF_NAME}-${{ matrix.target }}"
+          name="mimic-${{ matrix.target }}"
           cp "target/${{ matrix.target }}/release/mimic${{ matrix.exe }}" "dist/${name}${{ matrix.exe }}"
           cd dist && shasum -a 256 "${name}${{ matrix.exe }}" > "${name}${{ matrix.exe }}.sha256"
       - uses: actions/upload-artifact@v4
@@ -49,10 +50,12 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
+      - run: cp install.sh dist/
       - uses: softprops/action-gh-release@v2
         with:
           files: dist/*

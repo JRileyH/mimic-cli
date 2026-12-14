@@ -9,8 +9,20 @@ One binary, no runtime: built in Rust for macOS, Linux and Windows.
 
 ## Install
 
-Download the binary for your platform from the GitHub release and put it on your `PATH`. To build
-it yourself instead:
+On macOS or Linux:
+
+```sh
+curl -fsSL https://github.com/JRileyH/mimic-cli/releases/latest/download/install.sh | sh
+```
+
+It downloads the binary for your computer from the latest GitHub release, checks its SHA-256 and
+puts it in `~/.local/bin`. `MIMIC_INSTALL_DIR=/usr/local/bin` puts it elsewhere and
+`MIMIC_VERSION=v0.2.0` picks a release; set them on the `sh` side of the pipe. Running it again
+updates `mimic`.
+
+On Windows, or to do it by hand, download `mimic-<target>` from
+https://github.com/JRileyH/mimic-cli/releases/latest and put it on your `PATH`. To build it
+yourself instead:
 
 ```sh
 cargo install --path .        # `mimic` in ~/.cargo/bin

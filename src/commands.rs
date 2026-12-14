@@ -327,19 +327,20 @@ fn store(json: bool, file: &str, slug: Option<String>, force: bool) -> Result<()
     }
     let replaced = reply.status == 200;
     let saved: RecordSaved = reply.parse()?;
-    // Whether its slug alone finds it, or a record of another type has the same one.
+    if json {
+        // For scripts and agents, which name records by their full id: no shorter name to find.
+        print_json(
+            &json!({"id": saved.id, "etag": saved.etag, "notes": saved.notes, "replaced": replaced}),
+        );
+        return Ok(());
+    }
+    // For a person: the slug alone, unless a record of another type has the same one.
     let by_slug: CheckResult = client.post("/api/check", &json!({"inputs": [{"ref": slug}]}))?;
     let use_as = if by_slug.ok {
         slug.clone()
     } else {
         saved.id.clone()
     };
-    if json {
-        print_json(
-            &json!({"id": saved.id, "etag": saved.etag, "notes": saved.notes, "replaced": replaced, "ref": use_as}),
-        );
-        return Ok(());
-    }
     println!(
         "{} {}",
         if replaced { "Replaced" } else { "Stored" },

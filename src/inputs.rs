@@ -142,7 +142,30 @@ pub fn absolute(path: &Path, base: &Path) -> PathBuf {
     } else {
         base.join(path)
     };
-    joined.canonicalize().unwrap_or_else(|_| normalize(&joined))
+    if let Ok(real) = joined.canonicalize() {
+        return real;
+    }
+    // It isn't there, so canonicalize the deepest folder that is and put the rest back on: a
+    // missing file then resolves the same way as the folder it would be in (through symlinks,
+    // and on Windows to `\\?\` and long names, not `RUNNER~1`).
+    let normal = normalize(&joined);
+    let mut missing = Vec::new();
+    let mut existing = normal.as_path();
+    loop {
+        if let Ok(real) = existing.canonicalize() {
+            return missing
+                .iter()
+                .rev()
+                .fold(real, |path, part| path.join(part));
+        }
+        match (existing.parent(), existing.file_name()) {
+            (Some(parent), Some(name)) => {
+                missing.push(name);
+                existing = parent;
+            }
+            _ => return normal,
+        }
+    }
 }
 
 /// `..` and `.` worked out without asking the disk (for a path that doesn't exist).
@@ -181,10 +204,21 @@ pub fn display_path_from(path: &Path, cwd: &Path) -> String {
         let home = home.canonicalize().unwrap_or(home);
         match resolved.strip_prefix(&home) {
             Ok(inside) => Path::new("~").join(inside).to_string_lossy().into_owned(),
-            Err(_) => resolved.to_string_lossy().into_owned(),
+            Err(_) => without_verbatim(&resolved.to_string_lossy()),
         }
     };
     shown.replace('\\', "/")
+}
+
+/// Windows' canonical paths start `\\?\`; people write them without it.
+fn without_verbatim(path: &str) -> String {
+    match path.strip_prefix(r"\\?\") {
+        Some(rest) => match rest.strip_prefix(r"UNC\") {
+            Some(share) => format!(r"\\{share}"),
+            None => rest.to_string(),
+        },
+        None => path.to_string(),
+    }
 }
 
 #[cfg(test)]
@@ -287,5 +321,25 @@ mod tests {
         assert_eq!(display_path_from(&inside, &dir), "a/b.json");
         assert_eq!(display_path_from(Path::new("a/../c.json"), &dir), "c.json");
         assert_eq!(display_path_from(&dir, &dir), ".");
+    }
+
+    #[test]
+    fn a_missing_file_shows_from_the_folder_its_in() {
+        // The folder as given, not canonical: a symlink on macOS (/var -> /private/var) and short
+        // names on Windows (RUNNER~1). A file that isn't there must still show from it.
+        let dir = tempfile::tempdir().unwrap();
+        let cwd = dir.path();
+        assert_eq!(
+            display_path_from(Path::new("missing.json"), cwd),
+            "missing.json"
+        );
+        assert_eq!(
+            display_path_from(Path::new("Notes/nope.json"), cwd),
+            "Notes/nope.json"
+        );
+        assert_eq!(
+            absolute(Path::new("Notes/nope.json"), cwd),
+            cwd.canonicalize().unwrap().join("Notes").join("nope.json")
+        );
     }
 }

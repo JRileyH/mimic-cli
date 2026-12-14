@@ -45,8 +45,10 @@ server's docs, which are Markdown and need no key:
   sent with the request. Files it names by path are sent along with it.
 - **Anything else is looked up in the library:** the full id first (`monster-lizardfolk`), then
   a slug (`lizardfolk`) or a name (`"Lizardfolk"`, any case). What isn't there isn't found.
-- **A slug or name that two types share** (`character-mayre` and `spell-mayre`) is a problem
-  that lists both. Use full ids in anything you script, and the problem can't happen.
+- **Always use the full id**, `<type>-<slug>`: in commands, and when one record names another.
+  Slugs and names are short forms for people typing. They break when two types share one
+  (`character-mayre` and `spell-mayre`), and the full id never does. `mimic list --json` gives
+  every record's `id`.
 - `:7` asks for seven of it. `=Gorrath` is the name a creature goes by. Quote an input with a
   space in it: `"captain.json=Captain Ru'Kesh"`.
 
@@ -88,8 +90,8 @@ exactly as stored, and nothing else, so it can be piped. With `--json`, `get` wr
    The first prints a complete monster; the second its JSON Schema. Neither needs a key. Field
    meanings are at https://mimic.unlaunched.dev/docs/monster.md.
 2. Write one record per file. Its `"type"` says what it is. A key the type doesn't have is an
-   error. Name other records (a character's spells, an encounter's creatures) by id, slug or
-   name. A path to another file works for checking and rendering, but a stored record can't
+   error. Name other records (a character's spells, an encounter's creatures) by their full
+   id: `"spell-moonbeam"`, not `"moonbeam"`. A path to another file works for checking and rendering, but a stored record can't
    hold one.
 3. Check it, and fix every problem until `"ok"` is true:
 
@@ -103,8 +105,8 @@ exactly as stored, and nothing else, so it can be piped. With `--json`, `get` wr
    mimic store owlbear.json --json
    ```
 
-   The answer is `{"id", "etag", "notes", "replaced", "ref"}`. Name the record by `ref` from
-   now on: it's the slug, or the full id if another type has the same slug. `notes` are names in
+   The answer is `{"id", "etag", "notes", "replaced"}`. Name the record by its `id` from
+   now on. `notes` are names in
    it that don't find anything in the library yet. They aren't errors, and storing those
    records fixes them.
 
@@ -181,7 +183,7 @@ stdin.
 ## Make other outputs
 
 ```sh
-mimic render cards character-mayre potion-of-healing:2 --out session.pdf
+mimic render cards character-mayre item-potion-of-healing:2 --out session.pdf
 mimic render cards character-mayre -o punch=true --out mayre.pdf
 mimic render sheet character-mayre --out mayre-sheet.pdf
 mimic render image monster-lizardfolk --out Stats/

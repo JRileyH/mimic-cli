@@ -426,6 +426,33 @@ fn store_sends_the_file_as_written_and_never_over_one_already_there() {
 }
 
 #[test]
+fn store_json_answers_with_the_id_and_asks_nothing_more() {
+    let mut world = World::new();
+    world.file(
+        "Notes/shaman.json",
+        r#"{"type": "monster", "name": "Lizardfolk Shaman"}"#,
+    );
+    world
+        .server
+        .mock("PUT", "/api/records/monster-lizardfolk-shaman")
+        .with_status(201)
+        .with_body(fixture("record-saved"))
+        .create();
+    let checked = world.server.mock("POST", "/api/check").expect(0).create();
+    let assert = world
+        .mimic()
+        .args(["store", "Notes/shaman.json", "--json"])
+        .assert()
+        .success();
+    let saved = fixture_json("record-saved");
+    assert_eq!(
+        json_out(&assert),
+        json!({"id": saved["id"], "etag": saved["etag"], "notes": saved["notes"], "replaced": false})
+    );
+    checked.assert();
+}
+
+#[test]
 fn store_says_when_the_slug_is_taken_and_force_replaces_it() {
     let mut world = World::new();
     world.file("wolf.json", r#"{"type": "monster", "name": "Dire Wolf"}"#);

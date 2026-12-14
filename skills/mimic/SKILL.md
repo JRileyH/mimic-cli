@@ -36,5 +36,6 @@ The rules that matter most, from the guide:
 - Never ask for or handle the API key. If there's none, or it's turned down, ask the person to
   run `mimic auth`.
 - Don't run `create`, `level-up` or `edit`: they need a terminal. Use `mimic flow`.
-- Name library records by their full id (`character-mayre`) in anything you script.
+- Always name library records by their full id (`character-mayre`, `spell-moonbeam`), in
+  commands and inside records. Short slugs and names are for people typing.
 - Ask before `mimic delete` or `mimic store --force`.

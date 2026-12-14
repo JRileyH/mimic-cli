@@ -5,7 +5,7 @@
 #
 # Needs only curl (or wget) and the usual system tools. Settings, as environment variables:
 #
-#   MIMIC_VERSION=v0.2.0          a particular release (default: the latest)
+#   MIMIC_VERSION=0.1.0           a release's tag (default: the latest release)
 #   MIMIC_INSTALL_DIR=/usr/local/bin  where `mimic` goes (default: ~/.local/bin)
 #
 #   curl -fsSL https://github.com/JRileyH/mimic-cli/releases/latest/download/install.sh | MIMIC_INSTALL_DIR=/usr/local/bin sh
@@ -38,11 +38,11 @@ if [ "$os" = apple-darwin ] && [ "$arch" = x86_64 ] &&
 	arch=aarch64
 fi
 
-case "$version" in
-latest) base="https://github.com/$repo/releases/latest/download" ;;
-v*) base="https://github.com/$repo/releases/download/$version" ;;
-*) base="https://github.com/$repo/releases/download/v$version" ;;
-esac
+if [ "$version" = latest ]; then
+	base="https://github.com/$repo/releases/latest/download"
+else
+	base="https://github.com/$repo/releases/download/$version"
+fi
 
 if command -v curl >/dev/null 2>&1; then
 	fetch() { curl -fsSL --retry 3 -o "$2" "$1"; }

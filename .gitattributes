@@ -1,0 +1,3 @@
+# LF everywhere, Windows checkouts too: the skill and guide are compiled into the binary, and
+# install.sh runs under sh.
+* text=auto eol=lf

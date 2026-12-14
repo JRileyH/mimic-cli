@@ -17,7 +17,7 @@ curl -fsSL https://github.com/JRileyH/mimic-cli/releases/latest/download/install
 
 It downloads the binary for your computer from the latest GitHub release, checks its SHA-256 and
 puts it in `~/.local/bin`. `MIMIC_INSTALL_DIR=/usr/local/bin` puts it elsewhere and
-`MIMIC_VERSION=v0.2.0` picks a release; set them on the `sh` side of the pipe. Running it again
+`MIMIC_VERSION=<tag>` picks a release; set them on the `sh` side of the pipe. Running it again
 updates `mimic`.
 
 On Windows, or to do it by hand, download `mimic-<target>` from
@@ -176,9 +176,11 @@ OpenAPI spec (`tests/fixtures/openapi.json`). It also checks the requests the co
 and every route it calls. When the server changes, `scripts/refresh-spec.sh` fetches the spec again
 (no key needed), and the contract tests show what no longer fits.
 
-**Releases:** push a tag (`git tag v0.2.0 && git push --tags`). `.github/workflows/release.yml`
-builds macOS (arm64, x86_64), Linux (x86_64, arm64; static musl) and Windows (x86_64, arm64)
-binaries and attaches them to the GitHub release. The version is set in one place, `Cargo.toml`.
+**Releases:** set the version in `Cargo.toml`, then push a tag of the same number
+(`git tag 0.1.0 && git push origin 0.1.0`). `.github/workflows/release.yml` builds macOS (arm64,
+x86_64), Linux (x86_64, arm64; static musl) and Windows (x86_64, arm64) binaries and attaches them
+and `install.sh` to the GitHub release. For a tag made on GitHub (with a release), run the workflow
+from the Actions tab and give it the tag.
 
 ```
 src/

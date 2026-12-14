@@ -1,6 +1,6 @@
 [package]
 name = "mimic"
-version = "0.2.0"
+version = "0.1.0"
 edition = "2021"
 rust-version = "1.82"
 description = "The mimic command line: tabletop records in, cards, images and notes out, from a mimic server"

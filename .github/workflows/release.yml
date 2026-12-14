@@ -1,16 +1,24 @@
-# A tag like v0.2.0 builds one `mimic` binary per platform and attaches them, with install.sh, to a
+# A tag like 0.1.0 builds one `mimic` binary per platform and attaches them, with install.sh, to a
 # GitHub release. Asset names carry no version, so .../releases/latest/download/<name> always works.
+# Pushing a tag (0.1.0 or v0.1.0) runs it; so does "Run workflow" on the Actions tab, for a tag that
+# already exists, such as one made with a release on GitHub.
 name: release
 
 on:
   push:
-    tags: ["v*"]
+    tags: ["v*", "[0-9]*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The tag to build and release, e.g. 0.1.0"
+        required: true
 
 permissions:
   contents: write
 
 env:
   CARGO_TERM_COLOR: always
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   build:
@@ -28,6 +36,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.target }}
@@ -51,6 +61,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ env.TAG }}
       - uses: actions/download-artifact@v4
         with:
           path: dist
@@ -58,5 +70,6 @@ jobs:
       - run: cp install.sh dist/
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ env.TAG }}
           files: dist/*
           generate_release_notes: true

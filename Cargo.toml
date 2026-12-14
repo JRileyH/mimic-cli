@@ -1,0 +1,37 @@
+[package]
+name = "mimic"
+version = "0.2.0"
+edition = "2021"
+rust-version = "1.82"
+description = "The mimic command line: tabletop records in, cards, images and notes out, from a mimic server"
+readme = "README.md"
+publish = false
+
+[[bin]]
+name = "mimic"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env", "wrap_help"] }
+inquire = { version = "0.7", features = ["editor"] }
+percent-encoding = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+# rustls, not OpenSSL: one static binary per platform, nothing to install alongside it.
+ureq = { version = "3", features = ["json"] }
+webbrowser = "1"
+
+[dev-dependencies]
+assert_cmd = "2"
+jsonschema = "0.30"
+mockito = "1"
+predicates = "3"
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

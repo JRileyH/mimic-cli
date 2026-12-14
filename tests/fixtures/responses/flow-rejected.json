@@ -1,0 +1,20 @@
+{
+  "problems": [
+    {
+      "text": "Works out to 0; must be at least 1.",
+      "label": null,
+      "field": "answers[0]"
+    }
+  ],
+  "step": {
+    "index": 0,
+    "key": [
+      "HP gained (fixed value 7, or your d12 roll +2 CON)",
+      1
+    ],
+    "kind": "formula",
+    "message": "HP gained (fixed value 7, or your d12 roll +2 CON)",
+    "min": 1,
+    "default": "7"
+  }
+}

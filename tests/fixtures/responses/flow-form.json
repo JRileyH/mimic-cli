@@ -1,0 +1,108 @@
+{
+  "said": [
+    {
+      "kind": "section",
+      "text": "Attacks"
+    }
+  ],
+  "step": {
+    "index": 24,
+    "key": [
+      "attack 1",
+      "Attack",
+      1
+    ],
+    "kind": "form",
+    "message": "Attack",
+    "default": null,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "kind": "text",
+        "default": "",
+        "required": true,
+        "placeholder": "Bite",
+        "long": false
+      },
+      {
+        "name": "roll",
+        "label": "It makes",
+        "kind": "select",
+        "default": "Attack roll",
+        "required": false,
+        "placeholder": "",
+        "long": false,
+        "options": [
+          {
+            "value": "Attack roll",
+            "label": "Attack roll"
+          },
+          {
+            "value": "Saving throw",
+            "label": "Saving throw"
+          }
+        ]
+      },
+      {
+        "name": "to_hit",
+        "label": "To hit",
+        "kind": "integer",
+        "default": "",
+        "required": true,
+        "min": -5,
+        "max": 30,
+        "placeholder": "+5",
+        "when": {
+          "field": "roll",
+          "values": [
+            "Attack roll"
+          ]
+        },
+        "long": false
+      },
+      {
+        "name": "dc",
+        "label": "Save DC",
+        "kind": "integer",
+        "default": "",
+        "required": true,
+        "min": 1,
+        "max": 30,
+        "placeholder": "13",
+        "when": {
+          "field": "roll",
+          "values": [
+            "Saving throw"
+          ]
+        },
+        "long": false
+      },
+      {
+        "name": "damage",
+        "label": "Damage",
+        "kind": "damage",
+        "default": [
+          {
+            "dice": "",
+            "type": "piercing"
+          }
+        ],
+        "required": false,
+        "options": [
+          {
+            "value": "piercing",
+            "label": "piercing"
+          },
+          {
+            "value": "poison",
+            "label": "poison"
+          }
+        ],
+        "placeholder": "1d8+3",
+        "long": false
+      }
+    ]
+  },
+  "fingerprint": "41ab09c2d4e5f6a7"
+}

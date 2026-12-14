@@ -1,0 +1,20 @@
+{
+  "inputs": [
+    {
+      "ref": "lizardfolk",
+      "count": 7
+    },
+    {
+      "ref": "Notes/ambush.json"
+    }
+  ],
+  "files": {
+    "Notes/ambush.json": "{\"type\": \"encounter\", \"name\": \"Lizardfolk Ambush\", \"creatures\": [{\"creature\": \"captain.json\", \"name\": \"Captain Ru'Kesh\"}]}",
+    "Notes/captain.json": "{\"type\": \"monster\", \"name\": \"Red Sail Captain\"}"
+  },
+  "refs": {
+    "Notes/ambush.json": {
+      "captain.json": "Notes/captain.json"
+    }
+  }
+}

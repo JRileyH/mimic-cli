@@ -1,0 +1,15 @@
+{
+  "output": "cards",
+  "options": {
+    "punch": true
+  },
+  "inputs": [
+    {
+      "ref": "george"
+    },
+    {
+      "ref": "potion-of-healing",
+      "count": 2
+    }
+  ]
+}

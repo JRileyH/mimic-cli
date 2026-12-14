@@ -1,0 +1,20 @@
+{
+  "done": true,
+  "said": [
+    {
+      "kind": "say",
+      "text": "Saved."
+    }
+  ],
+  "saved": [
+    {
+      "id": "character-george",
+      "etag": "0cc175b9c0f1b6a831c399e269772661"
+    }
+  ],
+  "changes": [
+    "Level: 2 -> 3",
+    "Greataxe to-hit: +5 -> +6",
+    "Rage uses: 2 -> 3"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "said": [
+    {
+      "kind": "section",
+      "text": "Level 3: Primal Knowledge (Barbarian)"
+    },
+    {
+      "kind": "say",
+      "text": "  You gain proficiency in another skill from the Barbarian list."
+    }
+  ],
+  "step": {
+    "index": 2,
+    "key": [
+      "Level 3",
+      "Pick a skill",
+      1
+    ],
+    "kind": "select",
+    "message": "Pick a skill",
+    "options": [
+      {
+        "value": "Animal Handling",
+        "label": "Animal Handling"
+      },
+      {
+        "value": "Intimidation",
+        "label": "Intimidation"
+      }
+    ],
+    "default": null
+  },
+  "base_etag": "5d41402abc4b2a76b9719d911017c592",
+  "fingerprint": "41ab09c2d4e5f6a7"
+}

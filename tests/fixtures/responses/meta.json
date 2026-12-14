@@ -1,0 +1,141 @@
+{
+  "app": "mimic",
+  "version": "0.1.0",
+  "fingerprint": "41ab09c2d4e5f6a7",
+  "types": [
+    {
+      "name": "character",
+      "flows": [
+        "create-character",
+        "level-up",
+        "edit"
+      ]
+    },
+    {
+      "name": "monster",
+      "flows": [
+        "create-monster",
+        "edit-monster"
+      ]
+    },
+    {
+      "name": "spell",
+      "flows": [
+        "create-spell",
+        "edit-spell"
+      ]
+    },
+    {
+      "name": "item",
+      "flows": [
+        "create-item"
+      ]
+    },
+    {
+      "name": "npc",
+      "flows": []
+    },
+    {
+      "name": "encounter",
+      "flows": [
+        "create-encounter"
+      ]
+    },
+    {
+      "name": "party",
+      "flows": [
+        "create-party"
+      ]
+    },
+    {
+      "name": "dungeon",
+      "flows": []
+    }
+  ],
+  "outputs": [
+    {
+      "name": "markdown",
+      "summary": "a note per record, for a notes app like Obsidian, as .md files",
+      "media_type": "text/markdown",
+      "renders": [
+        "character",
+        "monster",
+        "npc",
+        "spell",
+        "item",
+        "encounter",
+        "party",
+        "dungeon"
+      ],
+      "options": {}
+    },
+    {
+      "name": "image",
+      "summary": "book-style blocks (a 2024 stat block, a spell, a magic item) as PNGs, to download",
+      "media_type": "image/png",
+      "renders": [
+        "character",
+        "monster",
+        "npc",
+        "spell",
+        "item",
+        "party"
+      ],
+      "options": {}
+    },
+    {
+      "name": "cards",
+      "summary": "foldable quick-reference cards in trading card sleeves, as a printable PDF",
+      "media_type": "application/pdf",
+      "renders": [
+        "character",
+        "monster",
+        "npc",
+        "spell",
+        "item",
+        "party"
+      ],
+      "options": {
+        "punch": {
+          "type": "boolean",
+          "default": false,
+          "description": "leave room for a ring hole in a top corner"
+        },
+        "leave_out": {
+          "type": "keys",
+          "default": [],
+          "description": "folded cards not to print, by key (as the preview's picks name them)"
+        },
+        "copies": {
+          "type": "counts",
+          "default": {},
+          "description": "how many of a folded card to print, by key, instead of the count asked for"
+        }
+      }
+    },
+    {
+      "name": "sheet",
+      "summary": "a character's full character sheet on US Letter, every feature in the book's words, as a PDF to print (black ink only)",
+      "media_type": "application/pdf",
+      "renders": [
+        "character"
+      ],
+      "options": {}
+    },
+    {
+      "name": "module",
+      "summary": "a dungeon as a two-column module on US Letter, as a PDF to print (black ink only) or read in colour",
+      "media_type": "application/pdf",
+      "renders": [
+        "dungeon"
+      ],
+      "options": {
+        "style": {
+          "type": "string",
+          "default": "print",
+          "description": "\"print\": black line art on white, to save ink; \"color\": for a screen or a colour printer"
+        }
+      }
+    }
+  ]
+}

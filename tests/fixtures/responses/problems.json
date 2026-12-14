@@ -1,0 +1,14 @@
+{
+  "problems": [
+    {
+      "text": "Notes/captain.json: attacks[0].damage: \"2d6+\" ends with \"+\"",
+      "label": "Notes/captain.json",
+      "field": "attacks[0].damage"
+    },
+    {
+      "text": "nothing called \"lizzardfolk\" in your library",
+      "label": null,
+      "field": null
+    }
+  ]
+}

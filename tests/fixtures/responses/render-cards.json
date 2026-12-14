@@ -1,0 +1,13 @@
+{
+  "artifacts": [
+    {
+      "name": "george.pdf",
+      "media_type": "application/pdf",
+      "url": "/api/artifacts/6f1e2d3c4b5a69788796a5b4c3d2e1f0/george.pdf",
+      "bytes": 482113
+    }
+  ],
+  "summary": "14 folded card(s) on 4 page(s). Print at Actual size / 100%.",
+  "warnings": [],
+  "files": {}
+}

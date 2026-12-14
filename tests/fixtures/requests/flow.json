@@ -1,0 +1,24 @@
+{
+  "input": {
+    "ref": "george"
+  },
+  "answers": [
+    {
+      "key": [
+        "HP gained (fixed value 7, or your d12 roll +2 CON)",
+        1
+      ],
+      "value": "8"
+    },
+    {
+      "key": [
+        "Level 3",
+        "Subclass",
+        1
+      ],
+      "value": "Path of the Berserker"
+    }
+  ],
+  "base_etag": "5d41402abc4b2a76b9719d911017c592",
+  "fingerprint": "41ab09c2d4e5f6a7"
+}
